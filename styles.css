@@ -84,6 +84,7 @@ a:hover { opacity: 0.75; }
   text-align: center;
   position: relative;
   background: url('https://images.unsplash.com/photo-1551184451-76b762941ad6?q=80&w=2000') center/cover no-repeat;
+  background-attachment: fixed;
 }
 .hero-overlay {
   position: absolute;
@@ -355,6 +356,12 @@ footer {
   letter-spacing: 1.5px;
   font-weight: 500;
   cursor: pointer;
+}
+.cart-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 12px;
+  text-align: center;
 }
 .cart-overlay {
   position: fixed;
