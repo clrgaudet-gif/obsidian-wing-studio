@@ -90,18 +90,18 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('cart-overlay').classList.remove('open');
   });
 
-  // Checkout
+  // Checkout - improved for real orders
   document.getElementById('checkout-btn').addEventListener('click', () => {
     if (cart.length === 0) {
       alert('Your cart is empty.');
       return;
     }
-    let body = 'Print Order Request\n\n';
+    let body = 'Print Order Request from Obsidian Wing Studio\n\n';
     cart.forEach(item => {
       body += `${item.title} — ${item.size} — $${item.price} CAD\n`;
     });
     const total = cart.reduce((sum, item) => sum + item.price, 0);
-    body += `\nTotal: $${total} CAD\n\nPlease confirm availability, final price (including shipping), and payment options.\n\nName:\nEmail:\nShipping Address:\n\nThank you.`;
+    body += `\nTotal: $${total} CAD\n\nPlease confirm availability, final price (including shipping), and payment options (e-transfer, Stripe, PayPal, etc.).\n\nName:\nEmail:\nShipping Address:\nPhone (optional):\n\nThank you.`;
     const subject = 'Print Order from Obsidian Wing Studio';
     window.location.href = `mailto:milaluxx.official@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
